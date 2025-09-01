@@ -1,0 +1,155 @@
+/* Main editor container */
+.editor-container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+#editor {
+    border: 1px solid #ccc;
+    min-height: 300px;
+    padding: 20px;
+    margin-top: 10px;
+    /* background-color: #f0f0f0; Light background to show page separation */
+}
+
+.toolbar {
+
+    position: sticky;
+    top: 0;                   /* stick to top of editor */
+    z-index: 100;             /* make sure it’s above content */
+
+    background-color: #f5f5f5;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-bottom: none;
+}
+
+.toolbar button {
+    margin: 0 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* Page styling - this is the key part for pagination */
+#editor .page {
+    height: var(--page-height, 800px);
+    width: 100%;
+    max-width: 800px; /* Ensure consistent page width */
+
+    box-sizing: border-box;
+    border: 1px solid #888;
+    padding: 24px;
+
+    margin: 16px 0; /* vertical gap only, no horizontal margin */
+
+    position: relative;
+    background-color: white; /* White background for pages */
+    /* Page shadow for better visual separation */
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+    overflow: hidden;      /* clip overflow */
+    display: flow-root;    /* stop top/bottom margin collapsing */
+
+}
+
+/* First page only */
+#editor .page:first-of-type {
+  margin-top: 0;
+}
+
+/* Page numbering */
+#editor .page::after {
+    content: attr(data-page);
+    position: absolute;
+    right: 10px;
+    bottom: 6px;
+    font-size: 12px;
+    opacity: 0.6;
+    color: #666;
+    font-family: Arial, sans-serif; /* Ensure consistent font for page numbers */
+}
+
+/* Content spacing within pages */
+#editor .page > * {
+    margin: 0 0 12px 0;  /* Consistent bottom spacing, no top margin */
+    line-height: 1.4;    /* Consistent line height for better text flow */
+}
+
+#editor .page > *:last-child {
+    margin-bottom: 0;    /* No extra space after last element */
+}
+
+/* Special handling for different content types */
+#editor .page > h1,
+#editor .page > h2,
+#editor .page > h3 {
+    margin-top: 0;
+    margin-bottom: 16px; /* Extra space after headings */
+}
+
+#editor .page > p {
+    margin-bottom: 12px;
+    text-align: justify; /* Optional: justify text like in Word docs */
+}
+
+#editor .page img {
+    display: block;
+    /* margin: 12px auto; Center images */
+    max-width: 100%;
+    height: auto;
+}
+
+#editor .page table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+#editor .page table td,
+#editor .page table th {
+    padding: 8px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+}
+
+#editor .page ul,
+#editor .page ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+#editor .page li {
+    margin-bottom: 4px;
+}
+
+/* Debug mode - uncomment this for development */
+/*
+#editor .page {
+    overflow: visible !important;
+    border-color: red;
+}
+#editor .page.overflow-debug {
+    background-color: #ffe6e6;
+}
+*/
+
+/* Responsive design for smaller screens */
+@media (max-width: 850px) {
+    .editor-container {
+        max-width: 95%;
+        margin: 10px auto;
+    }
+
+    #editor .page {
+        margin: 12px auto;
+        max-width: 100%;
+    }
+}
+
+#editor .page ul { list-style: disc; padding-left: 1.2em; }
+#editor .page ol { list-style: decimal; padding-left: 1.2em; }
+
+#editor .page table { width: 100%; border-collapse: collapse; }
+#editor .page th, #editor .page td { border: 1px solid #ccc; padding: 8px; }
+#editor .page table.row-too-tall { outline: 2px dashed #d77; } /* debugging edge case */
+
+#editor .page img { max-width: 100%; height: auto; display: block; }

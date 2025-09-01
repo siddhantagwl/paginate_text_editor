@@ -1,0 +1,198 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhant Rich Text Editor</title>
+
+    <script src="scripts/helpers/imageSplit.js"></script>
+    <script src="scripts/helpers/textSplit.js"></script>
+    <script src="scripts/helpers/tableSplit.js"></script>
+    <script src="scripts/helpers/listSplit.js"></script>
+    <script src="scripts/utils.js"></script>
+
+    <!-- main editor functions -->
+    <script src="scripts/editorMethod.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body data-new-gr-c-s-check-loaded="14.1250.0" data-gr-ext-installed="" data-gr-aaa-loaded="true" data-gr-aaa-notch-connection-id="1756294275155-0.5117415802777291" data-new-gr-c-s-loaded="14.1250.0">
+    <div class="editor-container">
+        <div class="toolbar">
+            <button onclick="formatText('bold')" title="Bold"><b>B</b></button>
+            <button onclick="formatText('italic')" title="Italic"><i>I</i></button>
+            <button onclick="formatText('underline')" title="Underline"><u>U</u></button>
+            <button onclick="insertTable()" title="Insert Table">Table</button>
+            <button onclick="insertList('ul')" title="Bullet List">• List</button>
+            <button onclick="insertList('ol')" title="Numbered List">1. List</button>
+            <button onclick="insertImage()" title="Insert Image">🖼️ Image</button>
+            <span style="margin-left: 10px;">
+                Page Height (px): <input type="number" id="pageHeight" min="100" value="1000" style="width: 70px;">
+                <button onclick="setPageBreak()" title="Set Page Break Height">Set</button>
+            </span>
+        </div>
+        <div id="editor" contenteditable="true" spellcheck="false" aria-label="To enrich screen reader interactions, please activate Accessibility in Grammarly extension settings">
+
+            <div>
+                <img src="https://media.istockphoto.com/id/1316134499/photo/a-concept-image-of-a-magnifying-glass-on-blue-background-with-a-word-example-zoom-inside-the.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=sZM5HlZvHFYnzjrhaStRpex43URlxg6wwJXff3BE9VA=" alt="Inserted image" style="max-width: 100%; height: auto;width: 300px;">
+            </div>
+            <br>
+            <div><b>This is the heading</b></div>
+            <div>Technology is no longer just a tool we use—it has become the environment we live in.
+                From the way businesses operate to how individuals communicate, digital transformation is reshaping industries
+                at a speed that challenges traditional thinking. Companies that once relied on physical infrastructure are now
+                building scalable solutions in the cloud, reducing costs while unlocking global collaboration. Yet, with every
+                advancement comes the responsibility to ensure data security, ethical practices, and sustainable growth.</div>
+            <div><br></div>
+            <div>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+                labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et
+                ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum
+                dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore
+                magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
+                clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</div>
+            <div><br></div>
+            <div><br></div>
+            <div>
+                <table border="1" style="width: 100%; margin: 10px 0;">
+                    <tbody>
+                        <tr>
+                            <td>Cell 1</td>
+                            <td>Cell 2</td>
+                        </tr>
+                        <tr>
+                            <td>Cell 3</td>
+                            <td>Cell 4</td>
+                        </tr>
+                        <tr>
+                        </tr>
+                        <tr>
+                            <td>Cell 5</td>
+                            <td>Cell 6</td>
+                        </tr>
+                        <tr>
+                            <td>Cell 7</td>
+                            <td>Cell 8</td>
+                        </tr>
+                        <tr>
+                            <td>Cell 9</td>
+                            <td>Cell 10</td>
+                        </tr>
+                        <tr>
+                            <td>Cell 11</td>
+                            <td>Cell 12</td>
+                        </tr>
+
+                        <tr>
+                            <td>Cell 13</td>
+                            <td>Cell 14</td>
+                        </tr>
+                        <tr>
+                            <td>Cell 15</td>
+                            <td>Cell 16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div><br></div>
+            <div>
+            <div>
+                True leadership isnt about holding a title; its about creating impact.
+                A leader inspires others not by giving commands, but by setting an example
+                of integrity, resilience, and empathy. Teams thrive when they feel supported,
+                trusted, and empowered to take ownership of their journey. Leadership means
+                guiding with vision, standing firm in challenges, and celebrating progress
+                together — because real growth happens when people believe in both the mission
+                and in themselves. The role of a leader is to paint a vision that feels both ambitious
+                and achievable, and then to walk alongside their people as they strive toward it. Progress
+                comes from moments of courage, small daily actions, and the ability to inspire resilience when
+                challenges arise. and then to walk alongside their people as they strive toward it. Progress
+                comes from moments of courage, small daily actions, and the ability to inspire resilience when
+                challenges arise.
+            </div>
+                <br>
+            </div>
+            <div>
+                <ul>
+                    <li>List item</li>
+                    <li>another</li>
+                    <li>item 1</li>
+                    <li>item 2</li>
+                    <li>item 3</li>
+                    <li>item 4</li>
+                    <li>item 5</li>
+                    <li>item 6</li>
+                    <li>item 7</li>
+                    <li>item 8</li>
+                </ul>
+                Leadership is not about commanding others but about inspiring them to move forward with confidence,
+                even when the path is uncertain. A true leader stands not above their team, but among them, guiding
+                through vision and example rather than authority alone. Leadership requires resilience in the face
+                of setbacks, empathy to understand the struggles of others, and courage to make decisions that may
+                not always be popular but serve the greater good. It is about building trust slowly, step by step,
+                until the team believes not only in the mission but also in their own ability to achieve it. Great
+                leaders celebrate progress, no matter how small, and recognize that victories are the result of
+                collective effort rather than individual brilliance. They understand that leadership is not a
+                destination but a constant journey of growth, where every challenge teaches humility, every success
+                strengthens resolve, and every person adds value to the whole. Leadership is about creating an
+                environment where people feel empowered to take risks, learn from failure, and come back stronger
+                than before. It is about seeing potential where others see limitations and choosing to nurture it
+                until it shines. Most importantly, leadership is about legacy—not in terms of personal recognition,
+                but in the way others are left stronger, more capable, and more inspired long after the leader has
+                moved on. This is the essence of leadership: a commitment to people, to progress, and to the future
+                we are all striving to create together.
+                Leadership also demands the patience to listen before acting
+                and the wisdom to know that answers do not always come from the top but often from within the team.
+                A leader encourages dialogue, fosters creativity, and allows space for diverse perspectives to shape
+                the path forward. They remain grounded in values even as strategies shift, because consistency of
+                character builds loyalty and trust. And while leadership may seem like a heavy responsibility, it is
+                also a privilege: the privilege to witness people grow, to see them overcome doubts, and to stand by
+                them as they accomplish things they once thought impossible. True leadership is not measured in titles
+                or accolades but in the quiet confidence of those who were guided, supported, and uplifted along the way.
+            </div>
+            <div><br></div>
+            <div>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+                labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et
+                ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum
+                dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore
+                magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
+                clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. <br></div>
+            <div><br></div>
+            <div>
+                <div>
+                    <img src="https://media.istockphoto.com/id/1316134499/photo/a-concept-image-of-a-magnifying-glass-on-blue-background-with-a-word-example-zoom-inside-the.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=sZM5HlZvHFYnzjrhaStRpex43URlxg6wwJXff3BE9VA=" alt="Inserted image" style="max-width: 100%; height: auto;width: 700px;">
+                </div>
+                <br>
+            </div>
+            <br>
+            <div>
+                Leadership is not about titles or authority; it is about responsibility and vision. A true leader
+                inspires through action, not words alone, by setting an example that encourages others to step up.
+                Leadership means taking ownership in moments of difficulty and creating clarity when the path ahead
+                is uncertain. <br>
+            </div>
+
+            <div>
+                Teamwork is the heartbeat of any successful mission. When people bring their strengths together,
+                challenges that once seemed impossible become opportunities for innovation. Collaboration builds trust,
+                and trust fuels performance. A strong team is more than a collection of individuals — it is a community
+                united by shared purpose. <br>
+            </div>
+
+            <div>
+                Growth comes from embracing discomfort and stepping beyond familiar boundaries. Every challenge carries
+                a hidden lesson, and every setback provides the seed of resilience. The most successful people are those
+                who learn, adapt, and rise again with greater determination. Growth is not a destination, but a lifelong
+                journey. <br>
+            </div>
+
+            <div>
+                Legacy is not measured in awards or accolades, but in the people we leave stronger, wiser, and more
+                inspired because of our presence. A legacy is built in daily actions — in kindness, in integrity,
+                and in the courage to choose what is right even when it is not easy. True impact lasts beyond one’s
+                lifetime. <br>
+            </div>
+        </div>
+        <div id="pages" class="pages"></div>
+    </div>
+</html>
